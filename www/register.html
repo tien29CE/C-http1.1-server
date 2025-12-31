@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <input type="text" id="username" placeholder="Choose a username" required><br>
+    <input type="password" id="password" placeholder="Choose a password" required><br>
+    <button onclick="register()">Register</button>
+    <a href="/login.html">Back to Login</a>
+  </div>
+
+  <script>
+    async function register() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/register', {
+        method: 'POST',
+        headers: {
+          'Username': username,
+          'Password': password
+        }
+      });
+
+      if (res.status === 200) {
+        window.location.href = '/register_success.html';
+      } else if (res.status === 409) {
+        alert('User already exists!');
+      } else {
+        alert('Registration failed');
+      }
+    }
+  </script>
+</body>
+</html>
